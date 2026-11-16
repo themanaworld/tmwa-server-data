@@ -44,10 +44,27 @@ OnSummon:
 L_SummonRandom:
     set .count, .count - 1;
     set .rnd, rand(0, 9);
-    if (.rnd < 6) set .mob, WickedMushroom;
-    elif (.rnd < 9) set .mob, Moonshroom;
-    else set .mob, EvilMushroom;
-    set .nm$, mobinfo(.mob, MOB_ENG_NAME) + " Summon"; // Get mob's name + add Summon
+    if (.rnd < 6) goto L_WickedMushroom;
+    elif (.rnd < 9) goto L_Moonshroom;
+    else goto L_EvilMushroom;
+    end; // end needed here, without it server throws an implicit fallthrough error on startup
+
+L_WickedMushroom:
+    set .mob, WickedMushroom;
+    set .nm$, "Wicked Mushroom Summon";
+    goto L_Summon;
+
+L_Moonshroom:
+    set .mob, Moonshroom;
+    set .nm$, "Moonshroom Summon";
+    goto L_Summon;
+
+L_EvilMushroom:
+    set .mob, EvilMushroom;
+    set .nm$, "Evil Mushroom Summon";
+    goto L_Summon;
+
+L_Summon:
     //                            map            X          Y         Rad QTY OWNER  Disp  MobID  AI Lifetime (no custom event)
     void call("magic_summon_all", strnpcinfo(3), getnpcx(), getnpcy(), 2, 1, .master, .nm$, .mob, 2, .lifetime, "");
     if (.count > 0) goto L_SummonRandom;
