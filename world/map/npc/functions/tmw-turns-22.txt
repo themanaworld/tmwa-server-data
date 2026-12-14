@@ -64,7 +64,7 @@ OnLightningBallSpawn:
     if (.@count > 3) summon getmap(), POS_X, POS_Y, BL_ID, "", BallLightning, 2, .@lifetime+200, "~OrbBall"+BL_ID; // 4 Zero 
     if (IS_EVENTER) summon getmap(), POS_X, POS_Y, BL_ID, "", BallLightning, 2, .@lifetime+200, "~OrbBall"+BL_ID; // Extra for eventer
     if (IS_EVENTER) summon getmap(), POS_X, POS_Y, BL_ID, "", BallLightning, 2, .@lifetime+200, "~OrbBall"+BL_ID; // Extra for eventer
-    foreach 2, getmap(), POS_X, POS_Y, POS_X, POS_Y, strnpcinfo(0) + "::OnMob"; // Register all our sparks
+    foreach BL_MOB, getmap(), POS_X, POS_Y, POS_X, POS_Y, strnpcinfo(0) + "::OnMob"; // Register all our sparks
     addtimer .@lifetime, strnpcinfo(0)+"::OnBlowupTimer";
     end;
 
@@ -90,12 +90,12 @@ L_ProcessSpark:
     // PvP splash damage.
     set .dmgcap, rand(800, 1000); // For players @ r = 2
     if (PVP_CHANNEL || getmapflag(getmap(), MF_PVP)) // Shoulld we do PvP?
-        foreach 0, getmap(), .@x-2, .@y-2, .@x+2, .@y+2, strnpcinfo(0) + "::OnSparkExplodePC";
+        foreach BL_PC, getmap(), .@x-2, .@y-2, .@x+2, .@y+2, strnpcinfo(0) + "::OnSparkExplodePC";
     // PvE 2 level splash damage
     set .dmgcap, rand(650, 900); // For mobs @ r = 2
-    foreach 2, getmap(), .@x-2, .@y-2, .@x+2, .@y+2, strnpcinfo(0) + "::OnSparkExplodeMob";
+    foreach BL_MOB, getmap(), .@x-2, .@y-2, .@x+2, .@y+2, strnpcinfo(0) + "::OnSparkExplodeMob";
     set .dmgcap, rand(350, 600); // For mobs @ r = 3
-    foreach 2, getmap(), .@x-3, .@y-3, .@x+3, .@y+3, strnpcinfo(0) + "::OnSparkExplodeMob";
+    foreach BL_MOB, getmap(), .@x-3, .@y-3, .@x+3, .@y+3, strnpcinfo(0) + "::OnSparkExplodeMob";
     goto L_ProcessSpark;
 
 L_Done:
